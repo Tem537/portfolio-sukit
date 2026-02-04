@@ -1,0 +1,172 @@
+{
+  "nav": {
+    "home": "Home",
+    "about": "About",
+    "experience": "Experience",
+    "education": "Education",
+    "projects": "Projects",
+    "certificates": "Certificates",
+    "blog": "Blog",
+    "contact": "Contact",
+    "toggleMenu": "Toggle menu",
+    "brand": "Sukit Portfolio"
+  },
+  "hero": {
+    "greeting": "Hi, I'm",
+    "defaultName": "Your Name",
+    "defaultTitle": "Junior Programmer | Software Developer",
+    "projects": "Projects",
+    "skills": "Skills",
+    "posts": "Blog",
+    "bio": "A web developer who loves building modern, user-friendly websites and applications with a focus on performance and learning new technologies.",
+    "viewProjects": "View My Work",
+    "downloadResume": "Download Resume",
+    "github": "GitHub",
+    "linkedin": "LinkedIn"
+  },
+  "footer": {
+    "brand": "Sukit Portfolio",
+    "description": "Portfolio of Sukit Kodhui (Liu) — Junior Programmer | Software Developer. Projects, skills, and experience in web application development.",
+    "quickLinks": "Quick Links",
+    "social": "Social",
+    "copyright": "All rights reserved."
+  },
+  "home": {
+    "featuredTitle": "Featured Projects",
+    "featuredDesc": "A selection of projects I'm proud of, showcasing my web development and system design skills.",
+    "viewDetails": "View Details",
+    "viewLive": "View live site",
+    "viewCode": "View code on GitHub",
+    "viewAllProjects": "View All Projects",
+    "noDescription": "No description available",
+    "skillsTitle": "Skills & Technologies",
+    "skillsDesc": "Technologies and tools I use to build websites and applications that meet real-world needs.",
+    "skillLevelBasic": "Basic",
+    "skillLevelIntermediate": "Intermediate",
+    "skillLevelAdvanced": "Advanced",
+    "skillLevelExpert": "Expert",
+    "recentPostsTitle": "Recent Posts",
+    "recentPostsDesc": "Articles, ideas, and experiences about web development and programming.",
+    "readMore": "Read More",
+    "viewAllPosts": "View All Posts",
+    "noExcerpt": "No excerpt available"
+  },
+  "about": {
+    "title": "About Me",
+    "metaTitle": "About | Sukit Portfolio",
+    "metaDesc": "Information about me, my experience, and skills.",
+    "defaultTitle": "Junior Programmer | Software Developer",
+    "bioPlaceholder": "Bio not set from admin. You can edit it in Admin > Profile.",
+    "contactChannels": "Contact",
+    "otherLinks": "Other Links",
+    "skillsTitle": "Tech & Skills",
+    "skillsDesc": "Summary of technologies and skills I use most in my projects.",
+    "latestExperience": "Latest Experience",
+    "educationSummary": "Education Summary",
+    "profileAvatar": "Profile avatar"
+  },
+  "experience": {
+    "title": "Work Experience",
+    "metaTitle": "Experience",
+    "metaDesc": "Work experience and related projects of Sukit Kodhui (Liu) in web and software development.",
+    "subtitle": "Work experience, projects, and internships in web and software development — my growth journey in this field.",
+    "current": "Present",
+    "positions": "Positions",
+    "noData": "No work experience data yet.",
+    "responsibilities": "Responsibilities",
+    "achievements": "Achievements"
+  },
+  "education": {
+    "title": "Education",
+    "metaTitle": "Education",
+    "metaDesc": "Education history and related programs of Sukit Kodhui in information systems and technology.",
+    "subtitle": "Education history and related programs that built my foundation in technology and development.",
+    "current": "Present",
+    "institutions": "Institutions",
+    "courses": "Courses",
+    "noData": "No education data yet.",
+    "fieldOfStudy": "Field of study",
+    "relatedCourses": "Related courses",
+    "gpa": "GPA"
+  },
+  "projects": {
+    "title": "My Projects",
+    "metaTitle": "Projects",
+    "metaDesc": "Websites and projects I've built — frontend, backend, and full‑stack.",
+    "subtitle": "Projects and work I've done, showcasing web development, system design, and problem-solving skills.",
+    "noProjects": "No projects found.",
+    "backToProjects": "Back to Projects",
+    "viewDemo": "View live site",
+    "viewCode": "View code on GitHub",
+    "technologiesUsed": "Technologies used",
+    "projectDetails": "Detail",
+    "viewDetails": "View Details",
+    "featured": "Featured"
+  },
+  "blog": {
+    "title": "Blog",
+    "metaTitle": "Blog",
+    "metaDesc": "Articles and notes about web development, programming, and my work experience.",
+    "subtitle": "Articles, shared experiences, and tips about web development and technology.",
+    "noPosts": "No posts yet.",
+    "readMore": "Read More",
+    "noExcerpt": "No excerpt available",
+    "backToBlog": "Back to Blog",
+    "minRead": "min read",
+    "thanksForReading": "Thanks for reading.",
+    "noContent": "No content available."
+  },
+  "certificates": {
+    "title": "Certificates & Credentials",
+    "metaTitle": "Certificates",
+    "metaDesc": "Certificates and credentials earned by Sukit Kodhui (Liu) from courses, competitions, and training.",
+    "subtitle": "Certificates and credentials from studies, training, online courses, and competitions in tech and web development.",
+    "noData": "No certificate data yet.",
+    "issuedOn": "Issued",
+    "new": "New",
+    "expired": "Expired",
+    "valid": "Valid",
+    "expiryDate": "Expiry date",
+    "credentialId": "Credential ID",
+    "viewFullCertificate": "View full certificate"
+  },
+  "contact": {
+    "title": "Contact Me",
+    "metaTitle": "Contact",
+    "metaDesc": "Reach me via the form, email, or phone. Happy to discuss work and new projects.",
+    "subtitle": "If you have questions, project ideas, or want to collaborate, fill out the form below or reach out by email or phone.",
+    "email": "Email",
+    "phone": "Phone",
+    "address": "Address",
+    "addressValue": "Khon Kaen, Thailand",
+    "sendMessage": "Send me a message",
+    "formDesc": "Fill in the details and I'll get back to you as soon as possible.",
+    "form": {
+      "name": "Name",
+      "namePlaceholder": "Your name",
+      "email": "Email",
+      "emailPlaceholder": "your@email.com",
+      "subject": "Subject (Optional)",
+      "subjectPlaceholder": "What's this about?",
+      "message": "Message",
+      "messagePlaceholder": "Tell me about your project or idea...",
+      "send": "Send Message",
+      "sending": "Sending..."
+    },
+    "toast": {
+      "success": "Message sent!",
+      "successDesc": "Thanks for reaching out. I'll get back to you soon.",
+      "error": "Failed to send",
+      "errorDesc": "Please try again later or contact me directly via email."
+    }
+  },
+  "common": {
+    "noDescription": "No description available",
+    "noExcerpt": "No excerpt available"
+  },
+  "notFound": {
+    "title": "Page Not Found",
+    "description": "Sorry, we couldn't find the page you're looking for. It might have been removed or the URL might be incorrect.",
+    "backHome": "Back to Home"
+  }
+}
