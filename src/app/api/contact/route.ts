@@ -1,4 +1,5 @@
 import { NextResponse } from 'next/server'
+import { z } from 'zod'
 import { createClient } from '@/lib/supabase/server'
 import { contactFormSchema } from '@/lib/validations'
 
@@ -37,7 +38,7 @@ export async function POST(request: Request) {
   } catch (error) {
     console.error('Contact form error:', error)
     
-    if (error instanceof Error && error.name === 'ZodError') {
+    if (error instanceof z.ZodError) {
       return NextResponse.json(
         { error: 'Invalid form data' },
         { status: 400 }

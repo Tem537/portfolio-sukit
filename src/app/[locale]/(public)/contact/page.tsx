@@ -21,11 +21,12 @@ export default async function ContactPage({ params }: Props) {
   const t = await getServerTranslations(locale, "contact");
 
   const supabase = await createClient();
-  const { data: profile } = await supabase
+  const { data } = await supabase
     .from("profiles")
     .select("email, phone")
     .limit(1)
-    .single();
+    .maybeSingle();
+  const profile = data as { email: string | null; phone: string | null } | null;
 
   return (
     <div className="container mx-auto px-4 py-12">

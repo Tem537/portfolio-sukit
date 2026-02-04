@@ -1,7 +1,7 @@
 'use client'
 
 import { useState, useEffect } from 'react'
-import { useForm } from 'react-hook-form'
+import { useForm, type Resolver } from 'react-hook-form'
 import { zodResolver } from '@hookform/resolvers/zod'
 import { Plus, Edit, Trash2, Loader2, Save, Star, MessageSquare } from 'lucide-react'
 import { toast } from 'sonner'
@@ -37,7 +37,7 @@ import {
   TableRow,
 } from '@/components/ui/table'
 import { testimonialFormSchema, type TestimonialFormValues } from '@/lib/validations'
-import type { Testimonial } from '@/types/database'
+import type { Testimonial, TestimonialUpdate } from '@/types/database'
 
 export default function AdminTestimonialsPage() {
   const [testimonials, setTestimonials] = useState<Testimonial[]>([])
@@ -48,7 +48,7 @@ export default function AdminTestimonialsPage() {
   const [deleteTestimonialId, setDeleteTestimonialId] = useState<string | null>(null)
 
   const form = useForm<TestimonialFormValues>({
-    resolver: zodResolver(testimonialFormSchema),
+    resolver: zodResolver(testimonialFormSchema) as Resolver<TestimonialFormValues>,
     defaultValues: {
       name: '',
       role: '',
@@ -116,17 +116,18 @@ export default function AdminTestimonialsPage() {
     try {
       const supabase = createClient()
 
-      const testimonialData = {
+      const testimonialData: TestimonialUpdate = {
         ...data,
         role: data.role || null,
         company: data.company || null,
         avatar_url: data.avatar_url || null,
-        rating: data.rating || null,
+        rating: data.rating ?? null,
       }
 
       if (editingTestimonial) {
         const { error } = await supabase
           .from('testimonials')
+          // @ts-expect-error Supabase client types infer update payload as never for this table
           .update(testimonialData)
           .eq('id', editingTestimonial.id)
 
@@ -135,6 +136,7 @@ export default function AdminTestimonialsPage() {
       } else {
         const { error } = await supabase
           .from('testimonials')
+          // @ts-expect-error Supabase client types infer insert payload as never for this table
           .insert(testimonialData)
 
         if (error) throw error
@@ -143,7 +145,7 @@ export default function AdminTestimonialsPage() {
 
       setShowDialog(false)
       fetchTestimonials()
-    } catch (error) {
+    } catch {
       toast.error('Failed to save testimonial')
     } finally {
       setIsSubmitting(false)
@@ -162,7 +164,7 @@ export default function AdminTestimonialsPage() {
       toast.success('Testimonial deleted successfully')
       setDeleteTestimonialId(null)
       fetchTestimonials()
-    } catch (error) {
+    } catch {
       toast.error('Failed to delete testimonial')
     }
   }

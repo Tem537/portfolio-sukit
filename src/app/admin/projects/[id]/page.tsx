@@ -4,6 +4,7 @@ import { ArrowLeft } from 'lucide-react'
 import { createClient } from '@/lib/supabase/server'
 import { Button } from '@/components/ui/button'
 import { ProjectForm } from '@/components/admin/ProjectForm'
+import type { Project } from '@/types/database'
 
 interface EditProjectPageProps {
   params: Promise<{ id: string }>
@@ -36,11 +37,12 @@ export default async function EditProjectPage({ params }: EditProjectPageProps) 
 
   const supabase = await createClient()
 
-  const { data: project } = await supabase
+  const { data } = await supabase
     .from('projects')
     .select('*')
     .eq('id', id)
     .single()
+  const project = data as Project | null
 
   if (!project) {
     notFound()

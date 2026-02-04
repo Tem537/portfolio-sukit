@@ -1,3 +1,4 @@
+import Link from 'next/link'
 import { FolderKanban, Wrench, Mail, Briefcase, GraduationCap, Award, MessageSquare } from 'lucide-react'
 import { createClient } from '@/lib/supabase/server'
 import { StatsCard } from '@/components/admin'
@@ -90,20 +91,20 @@ export default async function AdminDashboardPage() {
       <div className="mt-8">
         <h2 className="text-xl font-semibold mb-4">Quick Actions</h2>
         <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
-          <a
+          <Link
             href="/admin/projects/new"
             className="p-4 border rounded-lg hover:bg-accent transition-colors"
           >
             <h3 className="font-medium">Add New Project</h3>
             <p className="text-sm text-muted-foreground">Create a new portfolio project</p>
-          </a>
-          <a
+          </Link>
+          <Link
             href="/admin/messages"
             className="p-4 border rounded-lg hover:bg-accent transition-colors"
           >
             <h3 className="font-medium">View Messages</h3>
             <p className="text-sm text-muted-foreground">Check contact submissions</p>
-          </a>
+          </Link>
         </div>
       </div>
     </div>

@@ -41,6 +41,7 @@ export default function AdminMessagesPage() {
   }
 
   useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- fetch on mount then set state after async response
     fetchMessages()
   }, [])
 
@@ -50,6 +51,7 @@ export default function AdminMessagesPage() {
     const supabase = createClient()
     const { error } = await supabase
       .from('contact_messages')
+      // @ts-expect-error Supabase Update type
       .update({ is_read: true })
       .eq('id', message.id)
 

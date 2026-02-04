@@ -1,36 +1,49 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Portfolio Sukit (webliu)
+
+Next.js portfolio with i18n (TH/EN), Supabase, and admin panel.
 
 ## Getting Started
 
-First, run the development server:
+1. Copy env and fill in your Supabase keys:
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+cp .env.example .env.local
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+2. Install and run:
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```bash
+npm install
+npm run dev
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
-
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+Open [http://localhost:3000](http://localhost:3000). The app will redirect to `/en` or `/th`.
 
 ## Deploy on Vercel
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+1. Push your repo to GitHub (e.g. [Tem537/portfolio-sukit](https://github.com/Tem537/portfolio-sukit)).
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+2. Go to [Vercel](https://vercel.com) → **Add New** → **Project** → Import your repo.
+
+3. **Environment Variables** (Settings → Environment Variables) — add:
+
+   | Name | Value | Notes |
+   |------|--------|--------|
+   | `NEXT_PUBLIC_SUPABASE_URL` | `https://xxx.supabase.co` | From [Supabase](https://supabase.com/dashboard) → Project → Settings → API |
+   | `NEXT_PUBLIC_SUPABASE_ANON_KEY` | `eyJ...` | Same page, anon public key |
+   | `SUPABASE_SERVICE_ROLE_KEY` | `eyJ...` | Same page, service_role (secret) — needed for admin |
+
+4. **Supabase Auth redirect**  
+   In Supabase: Authentication → URL Configuration → **Redirect URLs**, add:
+   - `https://your-app.vercel.app/auth/callback`
+   - `https://your-app.vercel.app/**`  
+   And set **Site URL** to `https://your-app.vercel.app`.
+
+5. Deploy: Vercel will run `npm run build` and deploy. Your site will be at `https://your-app.vercel.app`.
+
+## Scripts
+
+- `npm run dev` — development
+- `npm run build` — production build
+- `npm run start` — run production build locally
+- `npm run lint` — ESLint

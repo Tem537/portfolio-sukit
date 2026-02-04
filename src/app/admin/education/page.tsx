@@ -1,7 +1,7 @@
 'use client'
 
 import { useState, useEffect } from 'react'
-import { useForm } from 'react-hook-form'
+import { useForm, type Resolver } from 'react-hook-form'
 import { zodResolver } from '@hookform/resolvers/zod'
 import { Plus, Edit, Trash2, Loader2, Save } from 'lucide-react'
 import { toast } from 'sonner'
@@ -48,7 +48,7 @@ export default function AdminEducationPage() {
   const [deleteEducationId, setDeleteEducationId] = useState<string | null>(null)
 
   const form = useForm<EducationFormValues>({
-    resolver: zodResolver(educationFormSchema),
+    resolver: zodResolver(educationFormSchema) as Resolver<EducationFormValues>,
     defaultValues: {
       institution: '',
       degree: '',
@@ -148,6 +148,7 @@ export default function AdminEducationPage() {
       if (editingEducation) {
         const { error } = await supabase
           .from('educations')
+          // @ts-expect-error Supabase Update type vs form payload
           .update(educationData)
           .eq('id', editingEducation.id)
 
@@ -156,6 +157,7 @@ export default function AdminEducationPage() {
       } else {
         const { error } = await supabase
           .from('educations')
+          // @ts-expect-error Supabase Insert type vs form payload
           .insert(educationData)
 
         if (error) throw error
@@ -164,7 +166,7 @@ export default function AdminEducationPage() {
 
       setShowDialog(false)
       fetchEducations()
-    } catch (error) {
+    } catch {
       toast.error('Failed to save education')
     } finally {
       setIsSubmitting(false)
@@ -183,7 +185,7 @@ export default function AdminEducationPage() {
       toast.success('Education deleted successfully')
       setDeleteEducationId(null)
       fetchEducations()
-    } catch (error) {
+    } catch {
       toast.error('Failed to delete education')
     }
   }

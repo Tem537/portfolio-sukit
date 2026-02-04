@@ -1,6 +1,7 @@
 "use client";
 
 import React, { type CSSProperties } from "react";
+import Image from "next/image";
 import { Fingerprint, Activity, Lock } from "lucide-react";
 import styles from "./ReflectiveCard.module.css";
 
@@ -14,7 +15,6 @@ interface ReflectiveCardProps {
   noiseScale?: number;
   specularConstant?: number;
   grayscale?: number;
-  glassDistortion?: number;
   className?: string;
   style?: CSSProperties;
   imageUrl?: string | null;
@@ -33,7 +33,6 @@ const ReflectiveCard: React.FC<ReflectiveCardProps> = ({
   noiseScale = 1,
   specularConstant = 1.2,
   grayscale = 1,
-  glassDistortion = 0,
   className = "",
   style = {},
   imageUrl,
@@ -111,8 +110,8 @@ const ReflectiveCard: React.FC<ReflectiveCardProps> = ({
 
           <div className={styles.body}>
             {imageUrl && (
-              <div className={styles.avatarWrapper}>
-                <img src={imageUrl} alt="Profile" className={styles.avatarImage} />
+              <div className={`${styles.avatarWrapper} relative`}>
+                <Image src={imageUrl} alt="Profile" fill className={styles.avatarImage} sizes="80px" />
               </div>
             )}
             <div>

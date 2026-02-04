@@ -11,6 +11,7 @@ import { Link } from "@/i18n/navigation";
 import { ProjectContent, ProjectEmbed } from "@/components/projects";
 import { format } from "date-fns";
 import { th, enUS } from "date-fns/locale";
+import type { Project } from "@/types/database";
 
 interface Props {
   params: Promise<{ locale: string; slug: string }>;
@@ -19,12 +20,13 @@ interface Props {
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const supabase = await createClient();
-  const { data: project } = await supabase
+  const { data } = await supabase
     .from("projects")
     .select("*")
     .eq("slug", slug)
     .eq("is_published", true)
     .single();
+  const project = data as Project | null;
   if (!project) return { title: "Project Not Found" };
   return {
     title: project.title,
@@ -38,12 +40,13 @@ export default async function ProjectPage({ params }: Props) {
   const dateLocale = locale === "th" ? th : enUS;
 
   const supabase = await createClient();
-  const { data: project } = await supabase
+  const { data } = await supabase
     .from("projects")
     .select("*")
     .eq("slug", slug)
     .eq("is_published", true)
     .single();
+  const project = data as Project | null;
 
   if (!project) notFound();
 

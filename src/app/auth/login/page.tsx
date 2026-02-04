@@ -58,7 +58,7 @@ export default function LoginPage() {
       
       router.push(redirectTo)
       router.refresh()
-    } catch (error) {
+    } catch {
       toast.error('An error occurred', {
         description: 'Please try again later.',
       })

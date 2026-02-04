@@ -1,7 +1,7 @@
 'use client'
 
 import { useState, useEffect } from 'react'
-import { useForm } from 'react-hook-form'
+import { useForm, type Resolver } from 'react-hook-form'
 import { zodResolver } from '@hookform/resolvers/zod'
 import { Plus, Edit, Trash2, Loader2, Save } from 'lucide-react'
 import { toast } from 'sonner'
@@ -45,7 +45,7 @@ export default function AdminSkillsPage() {
   const [deleteSkillId, setDeleteSkillId] = useState<string | null>(null)
 
   const form = useForm<SkillFormValues>({
-    resolver: zodResolver(skillFormSchema),
+    resolver: zodResolver(skillFormSchema) as Resolver<SkillFormValues>,
     defaultValues: {
       name: '',
       category: '',
@@ -112,6 +112,7 @@ export default function AdminSkillsPage() {
       if (editingSkill) {
         const { error } = await supabase
           .from('skills')
+          // @ts-expect-error Supabase Update type vs form payload
           .update(skillData)
           .eq('id', editingSkill.id)
 
@@ -120,6 +121,7 @@ export default function AdminSkillsPage() {
       } else {
         const { error } = await supabase
           .from('skills')
+          // @ts-expect-error Supabase Insert type vs form payload
           .insert(skillData)
 
         if (error) throw error
@@ -128,7 +130,7 @@ export default function AdminSkillsPage() {
 
       setShowDialog(false)
       fetchSkills()
-    } catch (error) {
+    } catch {
       toast.error('Failed to save skill')
     } finally {
       setIsSubmitting(false)
@@ -147,7 +149,7 @@ export default function AdminSkillsPage() {
       toast.success('Skill deleted successfully')
       setDeleteSkillId(null)
       fetchSkills()
-    } catch (error) {
+    } catch {
       toast.error('Failed to delete skill')
     }
   }

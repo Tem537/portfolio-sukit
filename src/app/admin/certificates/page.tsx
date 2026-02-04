@@ -1,7 +1,7 @@
 'use client'
 
 import { useState, useEffect } from 'react'
-import { useForm } from 'react-hook-form'
+import { useForm, type Resolver } from 'react-hook-form'
 import { zodResolver } from '@hookform/resolvers/zod'
 import Image from 'next/image'
 import { Plus, Edit, Trash2, Loader2, Save, Award, Eye } from 'lucide-react'
@@ -52,7 +52,7 @@ export default function AdminCertificatesPage() {
   const [uploadingIssuerLogo, setUploadingIssuerLogo] = useState(false)
 
   const form = useForm<CertificateFormValues>({
-    resolver: zodResolver(certificateFormSchema),
+    resolver: zodResolver(certificateFormSchema) as Resolver<CertificateFormValues>,
     defaultValues: {
       title: '',
       issuer: '',
@@ -148,6 +148,7 @@ export default function AdminCertificatesPage() {
       if (editingCertificate) {
         const { error } = await supabase
           .from('certificates')
+          // @ts-expect-error Supabase Update type vs form payload
           .update(certificateData)
           .eq('id', editingCertificate.id)
 
@@ -156,6 +157,7 @@ export default function AdminCertificatesPage() {
       } else {
         const { error } = await supabase
           .from('certificates')
+          // @ts-expect-error Supabase Insert type vs form payload
           .insert(certificateData)
 
         if (error) throw error
@@ -164,7 +166,7 @@ export default function AdminCertificatesPage() {
 
       setShowDialog(false)
       fetchCertificates()
-    } catch (error) {
+    } catch {
       toast.error('Failed to save certificate')
     } finally {
       setIsSubmitting(false)
@@ -263,7 +265,7 @@ export default function AdminCertificatesPage() {
       toast.success('Certificate deleted successfully')
       setDeleteCertificateId(null)
       fetchCertificates()
-    } catch (error) {
+    } catch {
       toast.error('Failed to delete certificate')
     }
   }
@@ -563,7 +565,7 @@ export default function AdminCertificatesPage() {
                     <CardContent>
                       <div className="relative aspect-video min-h-[260px] overflow-hidden bg-muted rounded-lg border">
                         <Image
-                          src={form.watch('certificate_image_url')}
+                          src={form.watch('certificate_image_url') || '/next.svg'}
                           alt="Preview"
                           fill
                           sizes="400px"

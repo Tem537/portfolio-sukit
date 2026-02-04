@@ -12,14 +12,16 @@ import {
   TableRow,
 } from '@/components/ui/table'
 import { format } from 'date-fns'
+import type { Project } from '@/types/database'
 
 export default async function AdminProjectsPage() {
   const supabase = await createClient()
 
-  const { data: projects } = await supabase
+  const { data } = await supabase
     .from('projects')
     .select('*')
     .order('sort_order', { ascending: true })
+  const projects = (data || []) as Project[]
 
   return (
     <div>

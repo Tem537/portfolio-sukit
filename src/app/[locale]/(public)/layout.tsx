@@ -13,7 +13,7 @@ export default async function PublicLayout({
     .from("profiles")
     .select("github_url, linkedin_url, twitter_url, email")
     .limit(1)
-    .single();
+    .maybeSingle();
 
   return (
     <>

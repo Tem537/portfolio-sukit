@@ -2,7 +2,7 @@
 
 import { useState } from 'react'
 import { useRouter } from 'next/navigation'
-import { useForm } from 'react-hook-form'
+import { useForm, type Resolver } from 'react-hook-form'
 import { zodResolver } from '@hookform/resolvers/zod'
 import { Loader2, Save, Trash2 } from 'lucide-react'
 import { toast } from 'sonner'
@@ -43,7 +43,7 @@ export function ProjectForm({ project }: ProjectFormProps) {
   const [showDeleteDialog, setShowDeleteDialog] = useState(false)
 
   const form = useForm<ProjectFormValues>({
-    resolver: zodResolver(projectFormSchema),
+    resolver: zodResolver(projectFormSchema) as Resolver<ProjectFormValues>,
     defaultValues: {
       title: project?.title || '',
       slug: project?.slug || '',
@@ -89,6 +89,7 @@ export function ProjectForm({ project }: ProjectFormProps) {
         // Update existing project
         const { error } = await supabase
           .from('projects')
+          // @ts-expect-error Supabase Update type vs form payload
           .update(projectData)
           .eq('id', project.id)
 
@@ -98,6 +99,7 @@ export function ProjectForm({ project }: ProjectFormProps) {
         // Create new project
         const { error } = await supabase
           .from('projects')
+          // @ts-expect-error Supabase Insert type vs form payload
           .insert(projectData)
 
         if (error) throw error
@@ -131,7 +133,7 @@ export function ProjectForm({ project }: ProjectFormProps) {
       toast.success('Project deleted successfully')
       router.push('/admin/projects')
       router.refresh()
-    } catch (error) {
+    } catch {
       toast.error('Failed to delete project')
     } finally {
       setIsDeleting(false)

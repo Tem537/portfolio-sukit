@@ -2,15 +2,6 @@ import thMessages from "@/messages/th.json";
 import enMessages from "@/messages/en.json";
 
 type Messages = typeof thMessages;
-type NestedKeyOf<T> = T extends object
-  ? {
-      [K in keyof T]: K extends string
-        ? T[K] extends object
-          ? `${K}` | `${K}.${NestedKeyOf<T[K]>}`
-          : `${K}`
-        : never;
-    }[keyof T]
-  : never;
 
 const messages: Record<string, Messages> = {
   th: thMessages,

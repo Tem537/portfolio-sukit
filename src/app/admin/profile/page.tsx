@@ -1,7 +1,7 @@
 'use client'
 
 import { useState, useEffect } from 'react'
-import { useForm } from 'react-hook-form'
+import { useForm, type Resolver } from 'react-hook-form'
 import { zodResolver } from '@hookform/resolvers/zod'
 import { Loader2, Save, User } from 'lucide-react'
 import { toast } from 'sonner'
@@ -11,7 +11,6 @@ import { Input } from '@/components/ui/input'
 import { Textarea } from '@/components/ui/textarea'
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar'
-import { Separator } from '@/components/ui/separator'
 import {
   Form,
   FormControl,
@@ -31,7 +30,7 @@ export default function AdminProfilePage() {
   const [isUploadingAvatar, setIsUploadingAvatar] = useState(false)
 
   const form = useForm<ProfileFormValues>({
-    resolver: zodResolver(profileFormSchema),
+    resolver: zodResolver(profileFormSchema) as Resolver<ProfileFormValues>,
     defaultValues: {
       full_name: '',
       title: '',
@@ -62,20 +61,21 @@ export default function AdminProfilePage() {
         return
       }
 
-      if (data) {
-        setProfile(data)
+      const profileData = data as Profile | null
+      if (profileData) {
+        setProfile(profileData)
         form.reset({
-          full_name: data.full_name || '',
-          title: data.title || '',
-          bio: data.bio || '',
-          email: data.email || '',
-          phone: data.phone || '',
-          github_url: data.github_url || '',
-          linkedin_url: data.linkedin_url || '',
-          twitter_url: data.twitter_url || '',
-          website_url: data.website_url || '',
-          resume_url: data.resume_url || '',
-          avatar_url: data.avatar_url || '',
+          full_name: profileData.full_name || '',
+          title: profileData.title || '',
+          bio: profileData.bio || '',
+          email: profileData.email || '',
+          phone: profileData.phone || '',
+          github_url: profileData.github_url || '',
+          linkedin_url: profileData.linkedin_url || '',
+          twitter_url: profileData.twitter_url || '',
+          website_url: profileData.website_url || '',
+          resume_url: profileData.resume_url || '',
+          avatar_url: profileData.avatar_url || '',
         })
       }
       setIsLoading(false)
@@ -104,6 +104,7 @@ export default function AdminProfilePage() {
       if (profile) {
         const { error } = await supabase
           .from('profiles')
+          // @ts-expect-error Supabase Update type vs form payload
           .update(profileData)
           .eq('id', profile.id)
 
@@ -111,6 +112,7 @@ export default function AdminProfilePage() {
       } else {
         const { error } = await supabase
           .from('profiles')
+          // @ts-expect-error Supabase Insert type vs form payload
           .insert(profileData)
 
         if (error) throw error

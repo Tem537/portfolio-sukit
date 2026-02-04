@@ -2,18 +2,18 @@
 
 import Link from 'next/link'
 import { usePathname, useRouter } from 'next/navigation'
-import { 
-  LayoutDashboard, 
-  FolderKanban, 
-  Wrench, 
-  User, 
-  Mail, 
+import {
+  LayoutDashboard,
+  FolderKanban,
+  Wrench,
+  User,
+  Mail,
   LogOut,
   Menu,
   Briefcase,
   GraduationCap,
   Award,
-  MessageSquare
+  MessageSquare,
 } from 'lucide-react'
 import { toast } from 'sonner'
 import { createClient } from '@/lib/supabase/client'
@@ -35,24 +35,17 @@ const sidebarLinks = [
   { href: '/admin/messages', label: 'Messages', icon: Mail },
 ]
 
-export function AdminSidebar() {
-  const pathname = usePathname()
-  const router = useRouter()
-  const [isOpen, setIsOpen] = useState(false)
+interface SidebarContentProps {
+  pathname: string
+  onClose?: () => void
+  onLogout: () => void
+}
 
-  async function handleLogout() {
-    const supabase = createClient()
-    await supabase.auth.signOut()
-    toast.success('Logged out successfully')
-    router.push('/auth/login')
-    router.refresh()
-  }
-
-  const SidebarContent = () => (
+function SidebarContent({ pathname, onClose, onLogout }: SidebarContentProps) {
+  return (
     <div className="flex flex-col h-full">
-      {/* Logo */}
       <div className="p-6">
-        <Link href="/admin" className="flex items-center gap-2">
+        <Link href="/admin" className="flex items-center gap-2" onClick={onClose}>
           <span className="text-xl font-bold bg-gradient-to-r from-primary via-primary/70 to-primary/40 bg-clip-text text-transparent logo-shimmer">
             Admin
           </span>
@@ -61,18 +54,17 @@ export function AdminSidebar() {
 
       <Separator />
 
-      {/* Navigation */}
       <nav className="flex-1 p-4 space-y-1">
         {sidebarLinks.map((link) => {
           const Icon = link.icon
-          const isActive = pathname === link.href || 
-            (link.href !== '/admin' && pathname.startsWith(link.href))
-          
+          const isActive =
+            pathname === link.href || (link.href !== '/admin' && pathname.startsWith(link.href))
+
           return (
             <Link
               key={link.href}
               href={link.href}
-              onClick={() => setIsOpen(false)}
+              onClick={onClose}
               className={cn(
                 'group flex items-center gap-3 px-3 py-2 rounded-md text-sm font-medium transition-colors',
                 isActive
@@ -97,17 +89,16 @@ export function AdminSidebar() {
 
       <Separator />
 
-      {/* Footer */}
       <div className="p-4 space-y-2">
         <Button asChild variant="outline" className="w-full justify-start">
           <Link href="/" target="_blank">
             View Site
           </Link>
         </Button>
-        <Button 
-          variant="ghost" 
+        <Button
+          variant="ghost"
           className="w-full justify-start text-destructive hover:text-destructive hover:bg-destructive/10"
-          onClick={handleLogout}
+          onClick={onLogout}
         >
           <LogOut className="h-4 w-4 mr-2" />
           Logout
@@ -115,15 +106,27 @@ export function AdminSidebar() {
       </div>
     </div>
   )
+}
+
+export function AdminSidebar() {
+  const pathname = usePathname()
+  const router = useRouter()
+  const [isOpen, setIsOpen] = useState(false)
+
+  async function handleLogout() {
+    const supabase = createClient()
+    await supabase.auth.signOut()
+    toast.success('Logged out successfully')
+    router.push('/auth/login')
+    router.refresh()
+  }
 
   return (
     <>
-      {/* Desktop Sidebar */}
       <aside className="hidden md:flex w-64 border-r bg-card flex-col h-screen sticky top-0">
-        <SidebarContent />
+        <SidebarContent pathname={pathname} onLogout={handleLogout} />
       </aside>
 
-      {/* Mobile Sidebar */}
       <div className="md:hidden fixed top-0 left-0 right-0 z-50 bg-background border-b p-4 flex items-center justify-between">
         <Link href="/admin" className="font-bold">
           Admin
@@ -136,7 +139,11 @@ export function AdminSidebar() {
             </Button>
           </SheetTrigger>
           <SheetContent side="left" className="p-0 w-64">
-            <SidebarContent />
+            <SidebarContent
+              pathname={pathname}
+              onClose={() => setIsOpen(false)}
+              onLogout={handleLogout}
+            />
           </SheetContent>
         </Sheet>
       </div>

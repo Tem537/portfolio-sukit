@@ -1,16 +1,15 @@
 'use client'
 
 import { useState, useEffect } from 'react'
-import { useForm } from 'react-hook-form'
+import { useForm, type Resolver } from 'react-hook-form'
 import { zodResolver } from '@hookform/resolvers/zod'
-import { Plus, Edit, Trash2, Loader2, Save, Calendar, MapPin, Building2 } from 'lucide-react'
+import { Plus, Edit, Trash2, Loader2, Save } from 'lucide-react'
 import { toast } from 'sonner'
 import { createClient } from '@/lib/supabase/client'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { Textarea } from '@/components/ui/textarea'
 import { Switch } from '@/components/ui/switch'
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
 import {
   Dialog,
   DialogContent,
@@ -49,7 +48,7 @@ export default function AdminExperiencePage() {
   const [deleteExperienceId, setDeleteExperienceId] = useState<string | null>(null)
 
   const form = useForm<ExperienceFormValues>({
-    resolver: zodResolver(experienceFormSchema),
+    resolver: zodResolver(experienceFormSchema) as Resolver<ExperienceFormValues>,
     defaultValues: {
       company: '',
       position: '',
@@ -144,6 +143,7 @@ export default function AdminExperiencePage() {
       if (editingExperience) {
         const { error } = await supabase
           .from('experiences')
+          // @ts-expect-error Supabase Update type vs form payload
           .update(experienceData)
           .eq('id', editingExperience.id)
 
@@ -152,6 +152,7 @@ export default function AdminExperiencePage() {
       } else {
         const { error } = await supabase
           .from('experiences')
+          // @ts-expect-error Supabase Insert type vs form payload
           .insert(experienceData)
 
         if (error) throw error
@@ -160,7 +161,7 @@ export default function AdminExperiencePage() {
 
       setShowDialog(false)
       fetchExperiences()
-    } catch (error) {
+    } catch {
       toast.error('Failed to save experience')
     } finally {
       setIsSubmitting(false)
@@ -179,7 +180,7 @@ export default function AdminExperiencePage() {
       toast.success('Experience deleted successfully')
       setDeleteExperienceId(null)
       fetchExperiences()
-    } catch (error) {
+    } catch {
       toast.error('Failed to delete experience')
     }
   }
